@@ -1260,6 +1260,8 @@ function defaultConfig() {
     deepseekBaseUrl: 'https://api.deepseek.com',
     model: 'deepseek-chat',
     bridgeToken: crypto.randomBytes(24).toString('hex'),
+    // 本机脚本（文件传输助手→月镜、云同步）用的上传令牌；每台机器随机生成。
+    cloudUploadToken: crypto.randomBytes(32).toString('hex'),
     ownerName: '',
     university: '',
     campus: '',
@@ -1282,6 +1284,13 @@ function loadConfig() {
   for (const [key, value] of Object.entries(defaults)) {
     if (cfg[key] === undefined) {
       cfg[key] = value;
+      changed = true;
+    }
+  }
+  // 空字符串也算“没配”：从 config.example.json 复制过来时 token 是空的，必须补上
+  for (const key of ['bridgeToken', 'cloudUploadToken']) {
+    if (!cfg[key]) {
+      cfg[key] = defaults[key];
       changed = true;
     }
   }
@@ -4051,8 +4060,13 @@ const MIRROR_TEXT_EXT = new Set(['.txt', '.md', '.json', '.csv', '.log', '.xml',
 const MIRROR_CONVERT_MAX = 20 * 1024 * 1024;
 
 function hasSoffice() {
+  // Windows 没有 which；先 where，再直接试 soffice --version
   try {
-    execFileSync('which', ['soffice'], { stdio: 'ignore' });
+    execFileSync(process.platform === 'win32' ? 'where' : 'which', ['soffice'], { stdio: 'ignore' });
+    return true;
+  } catch {}
+  try {
+    execFileSync('soffice', ['--version'], { stdio: 'ignore', timeout: 5000 });
     return true;
   } catch {
     return false;
