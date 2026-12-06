@@ -1,0 +1,22 @@
+{
+  "deepseekApiKey": "",
+  "deepseekBaseUrl": "https://api.deepseek.com",
+  "model": "deepseek-chat",
+  "bridgeToken": "",
+  "ownerName": "",
+  "university": "",
+  "campus": "",
+  "anysearchEnvFile": "",
+  "zhihuAccessSecret": "",
+  "calendarToken": "",
+  "cloudUploadToken": "",
+  "priceInputPerM": 0,
+  "priceOutputPerM": 0,
+  "usageCurrency": "CNY",
+  "priceCacheHitOffPeakPerM": 0.02,
+  "priceCacheHitPeakPerM": 0.04,
+  "priceCacheMissOffPeakPerM": 1,
+  "priceCacheMissPeakPerM": 2,
+  "priceOutputOffPeakPerM": 4,
+  "priceOutputPeakPerM": 8
+}

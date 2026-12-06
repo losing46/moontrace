@@ -1,0 +1,45 @@
+# ===== 私密 / 运行时 =====
+config.json
+config.json.*
+.anysearch.env
+cloud-sync-config.json
+cloud-sync-state.json
+cloud-sync.lock
+*.lock
+
+# ===== 你的数据（聊天、账号、日历、登录态）=====
+data/
+wecom/edge-profile/
+wechatauto_db/
+wechatauto_logs/
+logs/
+wecom/*.log
+wecom/*.json
+wecom/*.jsonl
+wecom/.collect.lock
+wecom/digest.md
+
+# ===== 本机开发环境 =====
+.venv*/
+.venv-edge/
+node_modules/
+.gradle/
+.verify*/
+.shots*/
+.verify-ingest*/
+__pycache__/
+*.pyc
+.wheels/
+.tmp/
+
+# ===== 打出来的东西 =====
+发布/
+*.zip
+*.7z
+*.rar
+app/build/
+
+# ===== 系统 =====
+Thumbs.db
+Desktop.ini
+.DS_Store

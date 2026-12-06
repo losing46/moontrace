@@ -1,0 +1,32 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.norma.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.norma.app"
+        minSdk 26
+        targetSdk 34
+        versionCode 11
+        versionName "1.4.6"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+}
+

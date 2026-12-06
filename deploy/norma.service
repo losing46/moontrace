@@ -1,0 +1,18 @@
+[Unit]
+Description=Moontrace / 月痕 server
+After=network.target
+
+[Service]
+Type=simple
+User=norma
+WorkingDirectory=/opt/norma
+Environment=PORT=8787
+Environment=HOST=127.0.0.1
+Environment=NORMA_DATA_DIR=/opt/norma/data
+ExecStart=/usr/bin/node /opt/norma/server.mjs
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

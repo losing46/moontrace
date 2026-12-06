@@ -1,0 +1,7 @@
+{
+  "url": "https://你的域名/api/cloud/ingest",
+  "token": "云端生成的 cloudUploadToken",
+  "owner": "u_xxx",
+  "intervalMs": 30000,
+  "uploadOutgoing": true
+}

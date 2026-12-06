@@ -1,0 +1,7 @@
+# 月痕 · 微信数据库桥依赖
+# 安装：双击 启动\0-首次安装.cmd，或手动执行
+#   .venv-wechatauto\Scripts\python.exe -m pip install -r requirements.txt
+
+wechatauto-replica==1.2.9
+cryptography==50.0.2
+zstandard==0.25.0

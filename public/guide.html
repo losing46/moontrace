@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>月痕 · 使用说明</title>
+<style>
+  :root { color-scheme: dark; --bg:#070b0a; --panel:#0f1512; --line:#242d26; --ink:#e8e4d8; --muted:#9aa39b; --gold:#c9a664; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:radial-gradient(1200px 600px at 20% -10%, #122016 0%, var(--bg) 60%); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; line-height:1.8; }
+  main { width:min(820px, 92vw); margin:0 auto; padding:40px 0 80px; }
+  h1 { font-size:30px; font-weight:500; letter-spacing:.08em; margin:0 0 6px; }
+  h2 { font-size:18px; margin:34px 0 10px; color:var(--gold); font-weight:500; }
+  p, li { color:var(--muted); font-size:14px; }
+  strong { color:var(--ink); font-weight:500; }
+  code { background:#0b110d; border:1px solid var(--line); border-radius:5px; padding:1px 6px; color:var(--gold); font-size:12px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:22px 24px; margin:18px 0; }
+  .eyebrow { color:var(--gold); font-size:10px; letter-spacing:.22em; text-transform:uppercase; }
+  .warn { border-color:rgba(201,166,100,.45); }
+  a { color:var(--gold); }
+  ol, ul { padding-left:20px; }
+  .back { display:inline-block; margin-top:26px; color:var(--gold); text-decoration:none; border:1px solid var(--line); border-radius:8px; padding:8px 14px; font-size:12px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">MOONTRACE / GUIDE</div>
+  <h1>月痕 · 使用说明</h1>
+  <p>这份说明只讲一件事：<strong>每个人有自己的账号、自己的 Key、自己的数据</strong>。界面还是原来的月痕，不换。</p>
+
+  <div class="card">
+    <h2>1. 新建账号</h2>
+    <ol>
+      <li>打开 <strong>https://norma.fanyiwww.com/</strong></li>
+      <li>在登录页点 <strong>「新建账号」</strong></li>
+      <li>填名字和密码（至少 4 位），确认密码</li>
+      <li>点「创建账号」，直接进入自己的月痕</li>
+    </ol>
+    <p>新账号会自动有独立的目录：<code>data/users/&lt;你的ID&gt;/</code>。别人的任务、记忆、聊天不会出现在你这里。</p>
+  </div>
+
+  <div class="card warn">
+    <h2>2. 每个人填自己的模型 Key</h2>
+    <ol>
+      <li>打开「设置」</li>
+      <li>在「API Key」里填<strong>自己的</strong> DeepSeek Key</li>
+      <li>保存后，聊天才会用到模型</li>
+    </ol>
+    <p><strong>不要共用同一个 Key。</strong> 每个账号的 Key 单独存在自己的目录里；用谁的 Key，就花谁的钱。没有填 Key 时，月痕只能记录，不能生成回复。</p>
+  </div>
+
+  <div class="card">
+    <h2>3. 账号之间是隔离的</h2>
+    <ul>
+      <li>任务、记忆、笔记、聊天、习惯、档案、人格卡：都按账号分目录存</li>
+      <li>「接入状态」只显示自己的设备；别人的微信/公文通状态不会串过来</li>
+      <li>用不同名字登录，就是两个完全独立的空间</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>4. 手机和电脑</h2>
+    <p>手机和电脑打开同一个网址、登录<strong>同一个账号</strong>，看到的就是同一份数据（数据在服务器上）。</p>
+    <p>旧版手机 App（1.4.6）打开的就是这个站，可以直接用；手机浏览器也能用。</p>
+  </div>
+
+  <div class="card">
+    <h2>5. 微信 / 公文通</h2>
+    <p>微信和公文通依赖<strong>主人电脑</strong>上的采集程序，目前只属于主人账号。朋友账号可以用任务、记忆、笔记、聊天，但不会自动拿到主人的微信消息。</p>
+    <p>要给朋友接入自己的微信，需要在他自己的电脑上另跑一套采集；这不在当前版本里。</p>
+  </div>
+
+  <div class="card">
+    <h2>6. 密码与安全</h2>
+    <ul>
+      <li>密码只保存在这台服务器上，用于登录，不会发给微信或模型</li>
+      <li>没有邮箱找回；忘记密码只能由主人在服务器上重置</li>
+      <li>模型 Key 存在你自己的账号目录里，别的账号读不到</li>
+      <li>不要把 Key、密码发到群里</li>
+    </ul>
+  </div>
+
+  <a class="back" href="/">← 回到登录</a>
+</main>
+</body>
+</html>
