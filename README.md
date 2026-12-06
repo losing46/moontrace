@@ -187,7 +187,7 @@ moontrace/
 ## 文档
 
 0. [评委指南：数据边界 / 能体验什么 / 验收清单](docs/00-评委指南.md)
-1. [快速开始（Windows，5 步）](docs/01-快速开始.md)
+1. [快速开始（Windows，3 步）](docs/01-快速开始.md)
 2. [模型与服务接入](docs/02-模型与服务接入.md) — 大脑、天气、日历、搜索、知乎、微信、公文通、TTS、云同步
 3. [云端部署](docs/03-云端部署.md) — Ubuntu + systemd + nginx + HTTPS（可选 Radicale）
 4. [手机端](docs/04-手机端.md) — PWA / APK / 可选日历 App
