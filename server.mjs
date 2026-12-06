@@ -427,12 +427,17 @@ function remoteFresh(remote) {
 }
 
 function uploadTokenOk(req) {
-  const expected = String(config.cloudUploadToken || '');
   const got = String(req.headers['x-norma-upload-token'] || '');
-  if (!expected || !got) return false;
-  const a = Buffer.from(got);
-  const b = Buffer.from(expected);
-  return a.length === b.length && crypto.timingSafeEqual(a, b);
+  if (!got) return false;
+  // 本机脚本令牌与云端令牌都算数；本机令牌不会用于任何云端账号
+  for (const expected of [config.cloudUploadToken, config.localIngestToken]) {
+    const value = String(expected || '');
+    if (!value) continue;
+    const a = Buffer.from(got);
+    const b = Buffer.from(value);
+    if (a.length === b.length && crypto.timingSafeEqual(a, b)) return true;
+  }
+  return false;
 }
 
 function agentTokenFor(user) {
@@ -449,7 +454,10 @@ function agentTokenFor(user) {
 function uploadUser(req) {
   const got = String(req.headers['x-norma-upload-token'] || '');
   if (!got) return null;
-  if (config.cloudUploadToken && got === String(config.cloudUploadToken)) return ownerAccount();
+  // 本机脚本令牌或云端令牌 → 本机主人；否则再看设备令牌
+  for (const expected of [config.cloudUploadToken, config.localIngestToken]) {
+    if (expected && got === String(expected)) return ownerAccount();
+  }
   return getUsers().find((item) => item.agentToken && item.agentToken === got) || null;
 }
 
@@ -1261,7 +1269,8 @@ function defaultConfig() {
     model: 'deepseek-chat',
     bridgeToken: crypto.randomBytes(24).toString('hex'),
     // 本机脚本（文件传输助手→月镜、云同步）用的上传令牌；每台机器随机生成。
-    cloudUploadToken: crypto.randomBytes(32).toString('hex'),
+    // 它只在本机生效，不代表任何云端账号，也不会让本机把数据发去云端。
+    localIngestToken: crypto.randomBytes(32).toString('hex'),
     ownerName: '',
     university: '',
     campus: '',
@@ -1288,7 +1297,7 @@ function loadConfig() {
     }
   }
   // 空字符串也算“没配”：从 config.example.json 复制过来时 token 是空的，必须补上
-  for (const key of ['bridgeToken', 'cloudUploadToken']) {
+  for (const key of ['bridgeToken', 'localIngestToken']) {
     if (!cfg[key]) {
       cfg[key] = defaults[key];
       changed = true;

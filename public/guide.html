@@ -26,57 +26,81 @@
 <main>
   <div class="eyebrow">MOONTRACE / GUIDE</div>
   <h1>月痕 · 使用说明</h1>
-  <p>这份说明只讲一件事：<strong>每个人有自己的账号、自己的 Key、自己的数据</strong>。界面还是原来的月痕，不换。</p>
-
-  <div class="card">
-    <h2>1. 新建账号</h2>
-    <ol>
-      <li>打开 <strong>https://norma.fanyiwww.com/</strong></li>
-      <li>在登录页点 <strong>「新建账号」</strong></li>
-      <li>填名字和密码（至少 4 位），确认密码</li>
-      <li>点「创建账号」，直接进入自己的月痕</li>
-    </ol>
-    <p>新账号会自动有独立的目录：<code>data/users/&lt;你的ID&gt;/</code>。别人的任务、记忆、聊天不会出现在你这里。</p>
-  </div>
+  <p>这是<strong>跑在你电脑上的本地程序</strong>：账号、聊天、记忆、日程、微信存档都在你自己的 `data/` 里，不上传。</p>
 
   <div class="card warn">
-    <h2>2. 每个人填自己的模型 Key</h2>
+    <h2>0. 云端演示站没有实用意义</h2>
+    <p><code>norma.fanyiwww.com</code> 只是作者的演示部署，<strong>不要注册、不要登录、不要在上面存任何东西</strong>。它和你的本地数据是两套系统。要体验/使用，就在本机部署。</p>
+  </div>
+
+  <div class="card">
+    <h2>1. 启动</h2>
     <ol>
-      <li>打开「设置」</li>
-      <li>在「API Key」里填<strong>自己的</strong> DeepSeek Key</li>
+      <li>双击 <code>启动\一键启动.cmd</code>（第一次会检查环境）</li>
+      <li>等浏览器打开 <strong>http://127.0.0.1:8787</strong></li>
+    </ol>
+    <p>不想用一键启动，也可以：<code>启动\0-首次安装.cmd</code> → <code>启动\1-启动诺玛.cmd</code>。</p>
+  </div>
+
+  <div class="card">
+    <h2>2. 建立本地账号（第一次）</h2>
+    <ol>
+      <li>在登录页填名字和密码（至少 4 位），确认密码</li>
+      <li>点「建立 · 月痕」</li>
+    </ol>
+    <p>账号存在本机 <code>data/users.json</code>，数据在 <code>data/users/&lt;你的ID&gt;/</code>；别人的账号不会看到你的东西。</p>
+  </div>
+
+  <div class="card">
+    <h2>3. 填自己的模型 Key（可选）</h2>
+    <ol>
+      <li>打开「设置」→「DeepSeek」</li>
+      <li>填自己的 API Key（任意 OpenAI 兼容服务都行）</li>
       <li>保存后，聊天才会用到模型</li>
     </ol>
-    <p><strong>不要共用同一个 Key。</strong> 每个账号的 Key 单独存在自己的目录里；用谁的 Key，就花谁的钱。没有填 Key 时，月痕只能记录，不能生成回复。</p>
+    <p>不填也能用界面、日程、任务、月镜、月鸣，只是聊天是离线模式。Key 只存在本机 <code>config.json</code> 或账号的 <code>model.json</code> 里。</p>
   </div>
 
   <div class="card">
-    <h2>3. 账号之间是隔离的</h2>
+    <h2>4. 数据在哪、怎么备份</h2>
     <ul>
-      <li>任务、记忆、笔记、聊天、习惯、档案、人格卡：都按账号分目录存</li>
-      <li>「接入状态」只显示自己的设备；别人的微信/公文通状态不会串过来</li>
-      <li>用不同名字登录，就是两个完全独立的空间</li>
+      <li>全部在 <code>data/</code>：任务、记忆、聊天、日程、微信存档、月镜文件</li>
+      <li>备份：停掉服务，复制整个 <code>data/</code></li>
+      <li>重置：停掉服务，把 <code>data/</code> 改名，再启动</li>
     </ul>
+    <p>默认没有任何上传；只有你主动配置并运行云同步时，才会往<strong>你自己的</strong>服务器同步。</p>
   </div>
 
   <div class="card">
-    <h2>4. 手机和电脑</h2>
-    <p>手机和电脑打开同一个网址、登录<strong>同一个账号</strong>，看到的就是同一份数据（数据在服务器上）。</p>
-    <p>旧版手机 App（1.4.6）打开的就是这个站，可以直接用；手机浏览器也能用。</p>
-  </div>
-
-  <div class="card">
-    <h2>5. 微信 / 公文通</h2>
-    <p>微信和公文通依赖<strong>主人电脑</strong>上的采集程序，目前只属于主人账号。朋友账号可以用任务、记忆、笔记、聊天，但不会自动拿到主人的微信消息。</p>
-    <p>要给朋友接入自己的微信，需要在他自己的电脑上另跑一套采集；这不在当前版本里。</p>
-  </div>
-
-  <div class="card">
-    <h2>6. 密码与安全</h2>
+    <h2>5. 微信 / 文件传输助手（可选）</h2>
     <ul>
-      <li>密码只保存在这台服务器上，用于登录，不会发给微信或模型</li>
-      <li>没有邮箱找回；忘记密码只能由主人在服务器上重置</li>
-      <li>模型 Key 存在你自己的账号目录里，别的账号读不到</li>
-      <li>不要把 Key、密码发到群里</li>
+      <li>需要 Windows + 微信电脑版 4.x 已登录 + Python 3.12</li>
+      <li>一键启动会自动开微信桥和「文件传输助手 → 月镜」看门狗</li>
+      <li>只读：不发送、不修改、不导出图片/语音；只扫「文件传输助手」一个会话</li>
+    </ul>
+    <p>没有微信也不影响核心功能。细节见仓库 <code>docs/02-模型与服务接入.md</code>。</p>
+  </div>
+
+  <div class="card">
+    <h2>6. 公文通（仅深圳大学）</h2>
+    <p>采集需要 Edge + 校园账号登录，只对深圳大学有效；其他学校跑不了，属于已知限制。</p>
+  </div>
+
+  <div class="card">
+    <h2>7. 手机</h2>
+    <ul>
+      <li>同一局域网：用 <code>HOST=0.0.0.0</code> 启动，手机访问 <code>http://电脑IP:8787</code></li>
+      <li>或按 <code>docs/03-云端部署.md</code> 自己部署云端，手机访问你的域名</li>
+      <li>手机浏览器「添加到主屏幕」即 PWA</li>
+    </ul>
+    <p>仓库里的 APK 绑的是作者演示站；自建服务器请用 PWA，或改源码里的 BASE 重新打包。</p>
+  </div>
+
+  <div class="card">
+    <h2>8. 密码</h2>
+    <ul>
+      <li>只保存在本机，用于登录，不会发给模型</li>
+      <li>没有邮箱找回；忘记可以停服务后删 <code>data/sessions.json</code> 重新登录（账号仍在），或备份后重置 <code>data/</code></li>
     </ul>
   </div>
 

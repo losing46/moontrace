@@ -3256,7 +3256,8 @@ function habitRow(h) {
 // 「简易版」才是本机的 /calendar.html。本机开发时没有 /calino/，走云端地址。
 function calendarAppHref() {
   const local = ['127.0.0.1', 'localhost', '[::1]'].includes(location.hostname);
-  return local ? 'https://norma.fanyiwww.com/calino/' : '/calino/';
+  // 本地部署用仓库自带的简易日历；自建云端才用 Calino（若已部署在 /calino/）
+  return local ? '/calendar.html' : '/calino/';
 }
 
 function renderAgenda() {

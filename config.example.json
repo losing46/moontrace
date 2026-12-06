@@ -10,6 +10,7 @@
   "zhihuAccessSecret": "",
   "calendarToken": "",
   "cloudUploadToken": "",
+  "localIngestToken": "",
   "priceInputPerM": 0,
   "priceOutputPerM": 0,
   "usageCurrency": "CNY",

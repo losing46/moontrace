@@ -51,9 +51,9 @@ if (!config) {
   console.error('没有找到 config.json。先双击 启动\\1-启动诺玛.cmd 启动一次，再运行本脚本。');
   process.exit(1);
 }
-const token = String(config.cloudUploadToken || '').trim();
+const token = String(config.localIngestToken || config.cloudUploadToken || '').trim();
 if (!token) {
-  console.error('config.json 里没有 cloudUploadToken。先重启一次 启动\\1-启动诺玛.cmd（会自动生成），再运行本脚本。');
+  console.error('config.json 里没有 localIngestToken。先重启一次 启动\\1-启动诺玛.cmd（会自动生成），再运行本脚本。');
   process.exit(1);
 }
 if (!fs.existsSync(SCRIPT)) {
